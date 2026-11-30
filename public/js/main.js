@@ -2,11 +2,9 @@ import { initNavigation } from "./navigation.js";
 import { loadProjects } from "./projects.js";
 import { initSkillOrbit } from "./skill-orbit.js";
 import { initContactForm } from "./contact.js";
-import { initVoiceover } from "./audio.js";
 import { initCertificateAccess } from "./certificate-access.js";
 import { initNeuralNetwork } from "./neural-network.js";
 
-initVoiceover();
 initNeuralNetwork();
 initNavigation();
 initCertificateAccess();
