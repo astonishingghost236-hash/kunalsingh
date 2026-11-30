@@ -111,9 +111,9 @@ test("serves the portfolio, lists projects and enables the Web3Forms contact for
   assert.match(styles, /\.certificate-card--inactive\s*\{\s*pointer-events:\s*none;/);
   assert.match(styles, /\.contact-section\s*\{[^}]*border:\s*0/);
   assert.match(styles, /\.contact-section\s*\{[^}]*grid-template-columns:\s*minmax\(0, \.82fr\) minmax\(0, 1\.18fr\)/);
-  assert.match(styles, /\.hero__visual\s*\{[^}]*aspect-ratio:\s*1;[^}]*padding:\s*18px;[^}]*border-radius:\s*50%;[^}]*inset 0 0 0 14px[^}]*transform:\s*perspective\(1200px\);/);
-  assert.match(styles, /\.hero__visual::before\s*\{[^}]*border-radius:\s*50%;[^}]*translate3d\(8px,11px,-12px\)/);
-  assert.match(styles, /\.hero__visual::after\s*\{[^}]*inset:\s*18px;[^}]*border-radius:\s*50%;[^}]*linear-gradient\(137deg/);
+  assert.match(styles, /\.hero__visual\s*\{[^}]*aspect-ratio:\s*1;[^}]*padding:\s*9px;[^}]*border-radius:\s*50%;[^}]*inset 0 0 0 8px[^}]*transform:\s*perspective\(1200px\);/);
+  assert.match(styles, /\.hero__visual::before\s*\{[^}]*border-radius:\s*50%;[^}]*translate3d\(6px,8px,-9px\)/);
+  assert.match(styles, /\.hero__visual::after\s*\{[^}]*inset:\s*9px;[^}]*border-radius:\s*50%;[^}]*linear-gradient\(137deg/);
   assert.doesNotMatch(styles, /\.hero__visual(?:\:hover)?\s*\{[^}]*rotate(?:X|Y|Z)?\(/);
   assert.match(styles, /\.hero__character\s*\{[^}]*border-radius:\s*50%;[^}]*object-fit:\s*cover;[^}]*object-position:\s*center 32%;/);
   assert.doesNotMatch(styles, /hero__orbit|hero__stand|hero__halo|orbit-travel/);
