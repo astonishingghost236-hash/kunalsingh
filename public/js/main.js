@@ -1,6 +1,5 @@
 import { initNavigation } from "./navigation.js";
 import { loadProjects } from "./projects.js";
-import { initSkillOrbit } from "./skill-orbit.js";
 import { initContactForm } from "./contact.js";
 import { initCertificateAccess } from "./certificate-access.js";
 import { initNeuralNetwork } from "./neural-network.js";
@@ -9,7 +8,6 @@ initNeuralNetwork();
 initNavigation();
 initCertificateAccess();
 loadProjects();
-initSkillOrbit();
 initContactForm();
 
 function addNeonFrames() {

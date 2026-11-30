@@ -59,11 +59,9 @@ test("serves the portfolio, lists projects and enables the Web3Forms contact for
   assert.match(heroSection, /FULL STACK WEB DEVELOPER/);
   assert.match(heroSection, /<h1 id="hero-title">Kunal <span>Singh<\/span><\/h1>/);
   assert.match(heroSection, /Maharshi Dayanand University \(MDU\)/);
-  assert.match(heroSection, /class="hero__starfield"/);
-  assert.match(heroSection, /class="hero__glass"/);
   assert.doesNotMatch(heroSection, /hero__neural-network/);
-  assert.match(heroSection, /class="hero__character" src="\/assets\/gautam-hero\.webp"/);
-  assert.match(heroSection, /alt="Portrait of Kunal Singh wearing a black suit and sunglasses"/);
+  assert.match(heroSection, /class="hero__character" src="\/assets\/kunal-hero\.jpg"/);
+  assert.match(heroSection, /alt="Portrait of Kunal Singh wearing a blue striped shirt"/);
   assert.match(heroSection, /class="hero__intro"/);
   assert.match(heroSection, /class="hero__actions"/);
   assert.match(homeHtml, /pursuing a <span class="highlight">B\.Tech in Computer Science &amp; Engineering<\/span> at <span class="highlight">Maharshi Dayanand University \(MDU\)<\/span>/);
@@ -85,19 +83,7 @@ test("serves the portfolio, lists projects and enables the Web3Forms contact for
   assert.doesNotMatch(homeHtml, /id="experience"|href="#experience"|experience-row/);
   assert.doesNotMatch(homeHtml, /class="brand"/);
   assert.doesNotMatch(homeHtml, /hero__float-card|Curiosity|drives everything/);
-  assert.equal((homeHtml.match(/class="hero__orbit-travel /g) ?? []).length, 8);
-  assert.doesNotMatch(homeHtml, /class="hero__orbit(?:\s|--)/);
-  assert.equal((homeHtml.match(/class="hero__orbit-logo"/g) ?? []).length, 8);
-  assert.equal((homeHtml.match(/class="hero__orbit-mark"/g) ?? []).length, 8);
-  assert.match(homeHtml, /<div class="hero__stand" aria-hidden="true"><\/div>/);
-  const orbitNames = [...heroSection.matchAll(/class="hero__orbit-name" aria-hidden="true">([^<]+)<\/span>/g)].map(([, name]) => name);
-  assert.deepEqual(orbitNames, ["JavaScript", "React", "HTML5", "CSS3", "Python", "Node.js", "TypeScript", "Git"]);
-  assert.equal((homeHtml.match(/hero__orbit-travel--python/g) ?? []).length, 1);
-  assert.equal((homeHtml.match(/hero__orbit-travel--node/g) ?? []).length, 1);
-  assert.equal((homeHtml.match(/hero__orbit-travel--html5/g) ?? []).length, 1);
-  assert.equal((homeHtml.match(/hero__orbit-travel--css3/g) ?? []).length, 1);
-  assert.equal((homeHtml.match(/hero__orbit-travel--typescript/g) ?? []).length, 1);
-  assert.equal((homeHtml.match(/hero__orbit-travel--git/g) ?? []).length, 1);
+  assert.doesNotMatch(heroSection, /hero__orbit|hero__stand|hero__halo|hero__character-wrap|hero__glass|hero__starfield/);
   assert.doesNotMatch(homeHtml, /cosmic-scene__canvas|cosmic-scene__twinkles|hero__twinkles/);
   assert.doesNotMatch(homeHtml, /fonts\.googleapis\.com/);
   assert.doesNotMatch(homeHtml, /brand__mark|section-number|education-card__index|experience-row__number/);
@@ -125,9 +111,9 @@ test("serves the portfolio, lists projects and enables the Web3Forms contact for
   assert.match(styles, /\.certificate-card--inactive\s*\{\s*pointer-events:\s*none;/);
   assert.match(styles, /\.contact-section\s*\{[^}]*border:\s*0/);
   assert.match(styles, /\.contact-section\s*\{[^}]*grid-template-columns:\s*minmax\(0, \.82fr\) minmax\(0, 1\.18fr\)/);
-  assert.match(styles, /\.hero__orbit-name\s*\{[^}]*color:\s*var\(--logo-accent\);/);
-  assert.match(styles, /\.hero__orbit-travel--python \{ --logo-accent: #3776AB; \}/);
-  assert.match(styles, /\.hero__orbit-travel--node \{ --logo-accent: #83CD29; \}/);
+  assert.match(styles, /\.hero__visual\s*\{[^}]*aspect-ratio:\s*1;[^}]*overflow:\s*hidden;/);
+  assert.match(styles, /\.hero__character\s*\{[^}]*object-fit:\s*cover;[^}]*object-position:\s*center 32%;/);
+  assert.doesNotMatch(styles, /hero__orbit|hero__stand|hero__halo|orbit-travel/);
   assert.match(styles, /\.button--primary\s*\{[^}]*background:\s*#7aa9dc/);
   assert.match(contactSection, /<form\b[^>]*action="https:\/\/api\.web3forms\.com\/submit"/);
   assert.match(contactSection, /name="access_key" value="42b80d09-1d02-4158-acd9-ca392cd6a5e8"/);
@@ -219,9 +205,14 @@ test("serves the portfolio, lists projects and enables the Web3Forms contact for
     assert.match(homeHtml, new RegExp(`id="${fragment}"`), `Missing in-page target #${fragment}`);
   }
 
-  const portrait = await fetch(`${baseUrl}/assets/gautam-hero.webp`);
+  const portrait = await fetch(`${baseUrl}/assets/kunal-hero.jpg`);
   assert.equal(portrait.status, 200);
-  assert.match(portrait.headers.get("content-type"), /image\/webp/);
+  assert.match(portrait.headers.get("content-type"), /image\/jpeg/);
+  assert.ok(Number(portrait.headers.get("content-length")) > 0);
+  const unusedPortrait = await fetch(`${baseUrl}/assets/kunal-hero.png`);
+  assert.equal(unusedPortrait.status, 404);
+  const oldPortrait = await fetch(`${baseUrl}/assets/gautam-hero.webp`);
+  assert.equal(oldPortrait.status, 404);
 
   const resume = await fetch(`${baseUrl}/assets/kunal-singh-resume.pdf`);
   assert.equal(resume.status, 200);
@@ -295,7 +286,7 @@ test("serves the portfolio, lists projects and enables the Web3Forms contact for
   });
   assert.equal(disabledContactEndpoint.status, 404);
 
-  for (const localPath of ["/css/style.css", "/css/responsive.css", "/js/main.js", "/js/navigation.js", "/js/projects.js", "/js/skill-orbit.js", "/js/neural-network.js", "/js/contact.js", "/js/certificate-access.js"]) {
+  for (const localPath of ["/css/style.css", "/css/responsive.css", "/js/main.js", "/js/navigation.js", "/js/projects.js", "/js/neural-network.js", "/js/contact.js", "/js/certificate-access.js"]) {
     const asset = await fetch(`${baseUrl}${localPath}`);
     assert.equal(asset.status, 200, `${localPath} should load`);
   }
@@ -319,54 +310,15 @@ test("serves the portfolio, lists projects and enables the Web3Forms contact for
   assert.match(portfolioStyles, /\.cosmic-scene__network\s*\{[^}]*opacity:\s*\.36;/);
   assert.match(portfolioStyles, /\.low-power \.neural-node,\s*\.low-power \.hero__character/);
   assert.match(portfolioStyles, /\.low-power \.neon-frame::after\s*\{\s*display:\s*none;/);
-  const orbitNameStyle = portfolioStyles.match(/\.hero__orbit-name\s*\{[^}]*\}/)?.[0] ?? "";
-  assert.match(orbitNameStyle, /font:\s*700 12px var\(--body\);/);
-  assert.match(orbitNameStyle, /text-shadow:/);
-  assert.doesNotMatch(orbitNameStyle, /\b(?:border|background|box-shadow)\s*:/);
-  assert.match(portfolioStyles, /\.hero__stand\s*\{[^}]*border-radius:\s*50%;[^}]*#7d7e74[^}]*#53564e/);
-  assert.match(portfolioStyles, /\.hero__stand\s*\{[^}]*repeating-linear-gradient/);
-  assert.match(portfolioStyles, /\.hero__stand\s*\{[^}]*width:\s*clamp\(260px,\s*84%,\s*520px\)/);
-  assert.match(portfolioStyles, /\.hero__orbit-travel\s*\{\s*position:\s*absolute;\s*z-index:\s*0;\s*top:\s*50%;\s*left:\s*50%;\s*width:\s*0;\s*height:\s*0;/);
-  assert.doesNotMatch(portfolioStyles, /\.hero__orbit::(?:before|after)/);
-  assert.match(portfolioStyles, /\.hero__visual\s*\{[^}]*perspective:\s*900px;/);
+  assert.match(portfolioStyles, /\.hero__visual\s*\{[^}]*aspect-ratio:\s*1;/);
+  assert.match(portfolioStyles, /\.hero__character\s*\{[^}]*object-fit:\s*cover;/);
+  assert.doesNotMatch(portfolioStyles, /hero__orbit|hero__stand|hero__halo|orbit-travel|character-arrive/);
   assert.doesNotMatch(portfolioStyles, /hero__neural|nerve-transfer|neuron-blink/);
-  assert.doesNotMatch(portfolioStyles, /\.hero__orbit-logo::(?:before|after)\s*\{/);
-  assert.match(portfolioStyles, /\.hero__orbit-logo\s*\{[^}]*width:\s*clamp\(38px,\s*4vw,\s*52px\);[^}]*height:\s*clamp\(38px,\s*4vw,\s*52px\);/);
-  assert.match(portfolioStyles, /\.hero__orbit-logo\s*\{[^}]*border-radius:\s*8px;/);
-  assert.match(portfolioStyles, /preserve-3d/);
-  assert.match(portfolioStyles, /55%\s*\{\s*transform:\s*translate3d\(0, 0, 160px\);/);
   assert.match(portfolioStyles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\[data-reveal\] \{\s*opacity: 1;/);
-  const skillOrbitScript = await (await fetch(`${baseUrl}/js/skill-orbit.js`)).text();
-  assert.match(skillOrbitScript, /prefers-reduced-motion/);
-  assert.match(skillOrbitScript, /translate3d\(\$\{Math\.sin\(angle\) \* radiusX\}px, 0px, \$\{-Math\.cos\(angle\) \* radiusZ\}px\)/);
-  assert.match(skillOrbitScript, /radiusX: visual\.clientWidth \* 0\.38/);
-  assert.match(skillOrbitScript, /radiusZ: visual\.clientHeight \* 0\.24/);
-  assert.match(skillOrbitScript, /const angle = \(phase - rotation\) \* Math\.PI \/ 180/);
-  assert.match(skillOrbitScript, /const frontness = -Math\.cos\(angle\)/);
-  assert.match(skillOrbitScript, /const frontness = -Math\.cos\(\(phase - rotation\) \* Math\.PI \/ 180\)/);
-  assert.match(skillOrbitScript, /easing: "cubic-bezier\(0\.42, 0, 0\.58, 1\)"/);
-  assert.match(skillOrbitScript, /frontness > 0 \? "2" : "0"/);
-  assert.match(skillOrbitScript, /const phase = 360 \* siblings\.indexOf\(orbiter\) \/ orbitCount/);
-  assert.match(skillOrbitScript, /const pauseDuration = 1200/);
-  assert.match(skillOrbitScript, /const totalDuration = duration \+ pauseDuration \* orbitCount/);
-  assert.match(skillOrbitScript, /name\.animate\(\s*orbitLabelKeyframes\(phase, duration, pauseDuration, orbitCount\)/);
-  assert.match(skillOrbitScript, /function orbitLabelKeyframes\(phase, duration, pauseDuration, orbitCount\)/);
-  assert.match(skillOrbitScript, /const isFront = frontness > 0\.95/);
-  assert.match(skillOrbitScript, /easing: "steps\(1, end\)"/);
-  assert.match(skillOrbitScript, /labelAnimation\.playbackRate = playbackRate/);
-  assert.match(skillOrbitScript, /animation\.currentTime = 0/);
-  assert.match(skillOrbitScript, /for \(let stop = 0; stop <= orbitCount; stop\+\+\)/);
-  assert.match(skillOrbitScript, /direct children of the hero visual/);
-  assert.equal((skillOrbitScript.match(/addEventListener\("visibilitychange"/g) ?? []).length, 1);
-  assert.match(skillOrbitScript, /reducedMotionQuery\.addEventListener\("change", updateAnimationState\)/);
-  assert.doesNotMatch(skillOrbitScript, /portfolio:intro-complete|introFinished/);
-  assert.match(skillOrbitScript, /visibilityObserver\.observe\(heroVisual\)/);
-  assert.match(skillOrbitScript, /"ResizeObserver" in window/);
-  assert.match(portfolioStyles, /height:\s*min\(700px,\s*calc\(100svh - 150px\)\)/);
   const responsiveStyles = await (await fetch(`${baseUrl}/css/responsive.css`)).text();
   assert.match(responsiveStyles, /contact-section \{ grid-template-columns: 1fr;/);
   assert.match(responsiveStyles, /\.contact-statement \{ font-size: clamp\(39px, 10vw, 50px\); \}/);
-  assert.match(responsiveStyles, /height:\s*min\(680px,\s*calc\(100svh - 150px\)\)/);
+  assert.match(responsiveStyles, /\.hero__visual \{ width: min\(100%, 390px\); margin-top: 18px; \}/);
   assert.match(responsiveStyles, /grid-template-columns:\s*minmax\(0,\s*1fr\);\s*grid-template-rows:\s*auto minmax\(390px,\s*1fr\)/);
   assert.match(responsiveStyles, /height:\s*auto;\s*min-height:\s*max\(740px,\s*100svh\)/);
   assert.match(responsiveStyles, /padding:\s*max\(82px,\s*calc\(env\(safe-area-inset-top\) \+ 72px\)\)\s+18px\s+26px/);
@@ -384,7 +336,7 @@ test("serves the portfolio, lists projects and enables the Web3Forms contact for
   const portfolioProject = projects.find((project) => project.slug === "kunal-singh-portfolio");
   assert.ok(portfolioProject, "The portfolio project should be available through the projects API");
   assert.equal(portfolioProject.title, "Kunal Singh Portfolio");
-  assert.match(portfolioProject.description, /animated skill orbits/);
+  assert.doesNotMatch(portfolioProject.description, /animated skill orbits/);
   const projectScript = await (await fetch(`${baseUrl}/js/projects.js`)).text();
   assert.match(projectScript, /project\.slug === "kunal-singh-portfolio"/);
   assert.match(projectScript, /card\.href = "\/"/);

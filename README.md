@@ -1,6 +1,6 @@
 # Kunal Singh — developer portfolio
 
-A responsive portfolio with a cinematic cosmic backdrop, a hero portrait and technology orbit illustration, and a Node.js/Express server. The frontend uses vanilla HTML, CSS, and JavaScript modules; no React or SQL database is used.
+A responsive portfolio with a cosmic backdrop, a square hero portrait, and a Node.js/Express server. The frontend uses vanilla HTML, CSS, and JavaScript modules; no React or SQL database is used.
 
 ## Start the site
 
@@ -11,7 +11,7 @@ A responsive portfolio with a cinematic cosmic backdrop, a hero portrait and tec
 
 The portfolio project is served from `src/projects.js`. The contact form submits enquiries to Web3Forms for email delivery. Its access key is a public Web3Forms form key, intended for client-side use. Set `PORT` to change the web server port.
 
-The background uses a subtle blue network and static CSS stars; it does not require WebGL. Eight inline technology icons orbit through an invisible 3D path around the hero portrait, passing behind and in front of it with lightweight CSS perspective. Their motion pauses when the hero is out of view and while the tab is hidden; it slows down when reduced motion is enabled.
+The background uses a subtle blue network and static CSS stars; it does not require WebGL.
 
 All six certificate cards open a four-digit PIN prompt. Set a private `CERTIFICATE_PIN` environment variable on the server before enabling access. Certificate PDFs are stored outside `public/` and are only returned after the server validates the PIN. The PIN is never embedded in frontend code. A four-digit PIN offers limited protection and should not be treated as strong authentication for highly sensitive documents.
 
@@ -42,7 +42,7 @@ Set the Vercel project root to the repository root and the install command to `n
 
 ## Make it yours
 
-- Replace the hero portrait asset with your own transparent WebP image; keep its existing filename or update the image path in `public/index.html`.
+- Replace the hero portrait asset with your own image; update the image path in `public/index.html` if its filename changes. The image is cropped to a square frame with CSS.
 - Edit the profile content, availability, role, skills, education, and contact details in `public/index.html`.
 - Update project content in `src/projects.js`.
 - Visitors can choose one of four saved color themes from the navigation menu. Theme palettes are defined in `public/css/style.css`; layout styling lives in `public/css/style.css` and `public/css/responsive.css`.

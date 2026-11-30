@@ -43,7 +43,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .low-power .technology-card:hover .technology-card__logo,
 .low-power .technology-card:focus-within .technology-card__logo,
 .low-power .neon-frame::before { filter: none; }
-.low-power .hero__orbit-logo { box-shadow: none; }
 .low-power .neon-frame::after { display: none; }
 .cosmic-scene__stars { position: absolute; inset: 0; opacity: .14; background-image: radial-gradient(1px 1px at 12% 8%, rgba(126,185,255,.85) 50%, transparent 100%), radial-gradient(1.3px 1.3px at 66% 12%, rgba(126,185,255,.8) 50%, transparent 100%), radial-gradient(1px 1px at 34% 27%, rgba(126,185,255,.8) 50%, transparent 100%), radial-gradient(1.2px 1.2px at 93% 39%, rgba(126,185,255,.8) 50%, transparent 100%), radial-gradient(1px 1px at 77% 61%, rgba(126,185,255,.6) 50%, transparent 100%), radial-gradient(1.2px 1.2px at 20% 72%, rgba(126,185,255,.65) 50%, transparent 100%), radial-gradient(1px 1px at 47% 88%, rgba(126,185,255,.65) 50%, transparent 100%); background-size: 347px 281px; }
 
@@ -71,9 +70,6 @@ body.menu-open .nav-backdrop { opacity: 1; visibility: visible; }
 .site-nav__arrow { margin-left: auto; font-size: 15px; }
 
 .hero { position: relative; display: grid; width: 100%; height: 100svh; min-height: 100svh; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: 1fr; align-items: center; justify-items: stretch; gap: clamp(12px, 4vw, 48px); isolation: isolate; overflow: clip; margin: 0 auto; padding: 100px clamp(22px, 8vw, 140px) 55px; }
-.hero__starfield, .hero__glass { position: absolute; pointer-events: none; }
-.hero__starfield { z-index: 0; inset: 0; opacity: .28; background-image: radial-gradient(1px 1px at 14px 21px, rgba(226,232,255,.9) 50%, transparent 100%), radial-gradient(1.3px 1.3px at 28px 39px, rgba(196,214,255,.85) 50%, transparent 100%), radial-gradient(1px 1px at 42px 12px, rgba(226,232,255,.8) 50%, transparent 100%), radial-gradient(1.2px 1.2px at 8px 35px, rgba(206,221,255,.8) 50%, transparent 100%), radial-gradient(1px 1px at 33px 4px, rgba(226,232,255,.85) 50%, transparent 100%), radial-gradient(1px 1px at 4px 17px, rgba(205,218,255,.78) 50%, transparent 100%), radial-gradient(1px 1px at 21px 31px, rgba(226,232,255,.8) 50%, transparent 100%), radial-gradient(1.2px 1.2px at 39px 27px, rgba(210,222,255,.9) 50%, transparent 100%), radial-gradient(1px 1px at 17px 8px, rgba(226,232,255,.8) 50%, transparent 100%); background-size: 137px 121px, 141px 137px, 143px 139px, 149px 141px, 153px 143px, 159px 149px, 167px 153px, 171px 159px, 177px 167px; background-position: 0 0; mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.9) 72%, transparent 100%); }
-.hero__glass { z-index: -1; inset: 0; border: 0; border-radius: 0; background: radial-gradient(ellipse at 75% 48%, rgba(38,51,78,.2), transparent 40%), linear-gradient(132deg, rgba(25,34,48,.12), transparent 48%, rgba(26,31,43,.1)); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .hero__copy { position: relative; z-index: 2; align-self: center; max-width: 470px; padding: 0; }
 .eyebrow, .hero__location, .hero__caption, .hero__scroll, .fact-label, .contact-form label, .optional { font-family: var(--mono); font-size: 9px; font-weight: 400; letter-spacing: .095em; }
 .hero__eyebrow { display: flex; align-items: center; justify-content: flex-start; gap: 9px; margin: 0 0 23px; color: var(--muted); }
@@ -111,24 +107,8 @@ body.menu-open .nav-backdrop { opacity: 1; visibility: visible; }
 .hero__location { display: flex; align-items: center; gap: 9px; margin-top: 39px; color: #777584; font-size: 8px; }
 .location-pulse { width: 5px; height: 5px; }
 
-.hero__visual { position: relative; z-index: 2; width: 100%; max-width: 650px; height: min(700px, calc(100svh - 150px)); justify-self: center; perspective: 900px; perspective-origin: 50% 50%; }
-.hero__halo { position: absolute; top: 8%; left: 12%; width: 77%; height: 83%; border-radius: 50%; background: radial-gradient(ellipse, rgba(115,94,168,.22), rgba(45,44,76,.07) 48%, transparent 72%); }
-.hero__orbit-travel { position: absolute; z-index: 0; top: 50%; left: 50%; width: 0; height: 0; --orbit-duration: 36s; transform-style: preserve-3d; animation: orbit-travel var(--orbit-duration) linear infinite; }
-.hero__orbit-travel--js { --logo-accent: #F7DF1E; }
-.hero__orbit-travel--react { --logo-accent: #61DAFB; }
-.hero__orbit-travel--html5 { --logo-accent: #E34F26; }
-.hero__orbit-travel--css3 { --logo-accent: #1572B6; }
-.hero__orbit-travel--python { --logo-accent: #3776AB; }
-.hero__orbit-travel--node { --logo-accent: #83CD29; }
-.hero__orbit-travel--typescript { --logo-accent: #3178C6; }
-.hero__orbit-travel--git { --logo-accent: #F05032; }
-.hero__orbit-logo { position: absolute; top: 0; left: 0; display: grid; width: clamp(38px, 4vw, 52px); height: clamp(38px, 4vw, 52px); place-items: center; overflow: visible; border: 1px solid color-mix(in srgb, var(--logo-accent) 65%, white); border-radius: 8px; background: color-mix(in srgb, var(--logo-accent) 12%, #101722); box-shadow: 0 0 12px color-mix(in srgb, var(--logo-accent) 24%, transparent); transform: translate(-50%,-50%); transform-origin: center; }
-.hero__orbit-mark { position: relative; z-index: 1; display: block; width: 60%; height: 60%; overflow: visible; }
-.hero__orbit-name { position: absolute; top: calc(clamp(38px, 4vw, 52px) / 2 + 7px); left: 50%; color: var(--logo-accent); font: 700 12px var(--body); letter-spacing: .02em; white-space: nowrap; text-shadow: 0 2px 6px rgba(0,0,0,.95), 0 0 8px color-mix(in srgb, var(--logo-accent) 55%, transparent); opacity: 0; pointer-events: none; transform: translate(-50%, 4px); }
-.hero__stand { position: absolute; z-index: 0; bottom: 0; left: 50%; width: clamp(260px, 84%, 520px); height: clamp(42px, 10%, 68px); border: 1px solid rgba(172,172,157,.34); border-radius: 50%; background: radial-gradient(ellipse at 18% 44%, rgba(218,216,198,.2) 0 1px, transparent 2px), radial-gradient(ellipse at 41% 70%, rgba(31,35,31,.18) 0 1.5px, transparent 3px), radial-gradient(ellipse at 78% 39%, rgba(224,220,199,.16) 0 1px, transparent 2.5px), repeating-linear-gradient(158deg, transparent 0 7px, rgba(32,35,31,.08) 8px 9px, transparent 10px 19px), repeating-linear-gradient(28deg, rgba(234,232,215,.025) 0 1px, transparent 1px 6px), linear-gradient(180deg, #7d7e74 0%, #686960 35%, #53564e 66%, #72736a 100%); box-shadow: 0 8px 0 #42453d, 0 14px 28px rgba(0,0,0,.42), inset 0 1px 3px rgba(230,228,210,.08), inset 0 -7px 10px rgba(28,32,28,.26); transform: translateX(-50%); }
-.hero__stand::before { position: absolute; inset: 6px 10px 12px; border: 1px solid rgba(218,218,206,.13); border-radius: 50%; background: radial-gradient(ellipse at 28% 42%, rgba(226,224,205,.07), transparent 44%), radial-gradient(ellipse at 78% 61%, rgba(25,29,25,.1), transparent 40%); content: ""; }
-.hero__character-wrap { position: absolute; inset: 3% 10% 1%; display: flex; align-items: center; justify-content: center; }
-.hero__character { position: relative; z-index: 1; display: block; width: auto; max-width: 95%; height: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 22px 43px rgba(0,0,0,.44)); animation: character-arrive .9s .08s both cubic-bezier(.2,.75,.25,1); }
+.hero__visual { position: relative; z-index: 2; width: min(100%, 460px); aspect-ratio: 1; justify-self: center; overflow: hidden; border: 1px solid rgba(226,231,237,.18); border-radius: 14px; background: #101722; }
+.hero__character { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 32%; }
 .hero__caption { position: absolute; z-index: 2; right: 2%; left: 2%; display: flex; justify-content: space-between; color: rgba(220,215,237,.48); font-size: 8px; }
 .hero__caption--top { top: 5%; }
 .hero__caption--bottom { bottom: 4%; }
@@ -403,14 +383,6 @@ body.menu-open .nav-backdrop { opacity: 1; visibility: visible; }
 .technology-card[data-reveal].is-visible:hover, .technology-card[data-reveal].is-visible:focus-within { transform: translateY(-5px); }
 .project-card[data-reveal]:nth-child(2) { transition-delay: .08s; }
 .project-card[data-reveal]:nth-child(3) { transition-delay: .16s; }
-@keyframes orbit-travel {
-  0% { transform: translate3d(0, 0, -160px); opacity: .72; z-index: 0; }
-  50% { transform: translate3d(0, 0, 160px); opacity: 1; z-index: 2; }
-  55% { transform: translate3d(0, 0, 160px); opacity: 1; z-index: 2; }
-  56% { transform: translate3d(0, 0, 156px); opacity: 1; z-index: 2; }
-  100% { transform: translate3d(0, 0, -160px); opacity: .72; z-index: 0; }
-}
-@keyframes character-arrive { from { opacity: 0; transform: translateY(20px) scale(.975); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes scroll-hint { 0%,100% { opacity: .4; transform: translateY(0); } 50% { opacity: 1; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) {
@@ -440,7 +412,6 @@ body { background: var(--obsidian); }
 .button--primary { color: var(--obsidian); background: var(--accent); box-shadow: 0 7px 24px color-mix(in srgb, var(--accent) 24%, transparent); }
 .button--primary:hover { background: var(--accent); }
 .button--quiet { border-color: color-mix(in srgb, var(--chrome) 20%, transparent); color: var(--chrome); }
-.hero__halo { background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 18%, transparent), color-mix(in srgb, var(--accent-secondary) 7%, transparent) 48%, transparent 72%); }
 .hero__scroll span::after { background: var(--accent); }
 .text-link { border-bottom-color: color-mix(in srgb, var(--accent) 44%, transparent); color: var(--chrome); }
 .text-link:hover { border-color: var(--accent); }
@@ -478,7 +449,6 @@ body { background: var(--obsidian); }
 .form-status { color: var(--chrome); }
 .form-status.is-error { color: var(--accent-secondary); }
 .cosmic-scene__stars { opacity: .2; }
-.hero__halo { opacity: .72; }
 .education-card,
 .technology-card,
 .certificate-card {
