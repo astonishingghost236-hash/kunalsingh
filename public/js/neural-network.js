@@ -60,9 +60,16 @@ export function initNeuralNetwork() {
   if (lowPowerDevice) document.documentElement.classList.add("low-power");
 
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+  const canObserveVisibility = "IntersectionObserver" in window;
+  let heroVisible = !canObserveVisibility;
   let animationFrame = 0;
   let frameTimer = 0;
   let activityScheduled = false;
+
+  function animationAllowed() {
+    return !document.hidden && heroVisible && !reducedMotionQuery.matches && !saveData;
+  }
 
   function scheduleActivity(time) {
     for (const node of nodes) {
@@ -82,29 +89,26 @@ export function initNeuralNetwork() {
 
   function animate(time) {
     animationFrame = 0;
-    if (document.hidden) return;
+    if (!animationAllowed()) return;
 
     if (!activityScheduled) scheduleActivity(time);
 
-    const reducedMotion = reducedMotionQuery.matches;
-    const frameDelay = lowPowerDevice || reducedMotion ? 34 : 16;
+    const frameDelay = lowPowerDevice ? 50 : 33;
     let active = false;
     let positionsChanged = false;
     let nextActivityAt = Number.POSITIVE_INFINITY;
 
     for (const node of nodes) {
       if (time >= node.nextMoveAt) {
-        const movementRange = reducedMotion ? 12 : lowPowerDevice ? 18 : 30;
+        const movementRange = lowPowerDevice ? 18 : 30;
         node.fromX = node.x;
         node.fromY = node.y;
         node.targetX = clamp(node.baseX + randomBetween(-movementRange, movementRange), 8, 952);
         node.targetY = clamp(node.baseY + randomBetween(-movementRange, movementRange), 8, 712);
         node.moveStart = time;
-        node.moveDuration = reducedMotion
-          ? randomBetween(5000, 8500)
-          : lowPowerDevice
-            ? randomBetween(2800, 5000)
-            : randomBetween(1900, 3900);
+        node.moveDuration = lowPowerDevice
+          ? randomBetween(2800, 5000)
+          : randomBetween(1900, 3900);
         node.nextMoveAt = time + node.moveDuration + randomBetween(400, 2400);
       }
 
@@ -127,16 +131,12 @@ export function initNeuralNetwork() {
 
       if (time >= node.nextPulseAt) {
         node.pulseStart = time;
-        node.pulseDuration = reducedMotion
-          ? randomBetween(700, 1300)
-          : lowPowerDevice
-            ? randomBetween(500, 900)
-            : randomBetween(250, 650);
-        const restDuration = reducedMotion
-          ? randomBetween(1300, 3200)
-          : lowPowerDevice
-            ? randomBetween(1500, 5000)
-            : randomBetween(600, 4400);
+        node.pulseDuration = lowPowerDevice
+          ? randomBetween(500, 900)
+          : randomBetween(250, 650);
+        const restDuration = lowPowerDevice
+          ? randomBetween(1500, 5000)
+          : randomBetween(600, 4400);
         node.nextPulseAt = time + node.pulseDuration + restDuration;
       }
 
@@ -174,11 +174,11 @@ export function initNeuralNetwork() {
   }
 
   function scheduleNextFrame(delay = 0) {
-    if (animationFrame || frameTimer || document.hidden) return;
+    if (animationFrame || frameTimer || !animationAllowed()) return;
     if (delay > 0) {
       frameTimer = window.setTimeout(() => {
         frameTimer = 0;
-        if (!document.hidden) {
+        if (animationAllowed()) {
           animationFrame = window.requestAnimationFrame(animate);
         }
       }, delay);
@@ -188,7 +188,7 @@ export function initNeuralNetwork() {
   }
 
   function updateAnimationState() {
-    if (document.hidden) {
+    if (!animationAllowed()) {
       if (animationFrame) window.cancelAnimationFrame(animationFrame);
       if (frameTimer) window.clearTimeout(frameTimer);
       animationFrame = 0;
@@ -200,6 +200,16 @@ export function initNeuralNetwork() {
       if (activityScheduled) scheduleActivity(performance.now());
       scheduleNextFrame();
     }
+  }
+
+  if (canObserveVisibility) {
+    const hero = document.querySelector(".hero") || network;
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      if (heroVisible === entry.isIntersecting) return;
+      heroVisible = entry.isIntersecting;
+      updateAnimationState();
+    }, { rootMargin: "120px 0px" });
+    visibilityObserver.observe(hero);
   }
 
   document.addEventListener("visibilitychange", updateAnimationState);

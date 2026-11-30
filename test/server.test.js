@@ -300,6 +300,12 @@ test("serves the portfolio, lists projects and enables the Web3Forms contact for
   assert.match(neuralNetworkScript, /link\.element\.setAttribute\("points", points\)/);
   assert.match(neuralNetworkScript, /navigator\.deviceMemory <= 2/);
   assert.match(neuralNetworkScript, /navigator\.hardwareConcurrency <= 2/);
+  assert.match(neuralNetworkScript, /navigator\.connection && navigator\.connection\.saveData/);
+  assert.match(neuralNetworkScript, /!document\.hidden && heroVisible && !reducedMotionQuery\.matches && !saveData/);
+  assert.match(neuralNetworkScript, /const frameDelay = lowPowerDevice \? 50 : 33/);
+  assert.match(neuralNetworkScript, /new IntersectionObserver/);
+  assert.match(neuralNetworkScript, /document\.querySelector\("\.hero"\) \|\| network/);
+  assert.match(neuralNetworkScript, /visibilityObserver\.observe\(hero\)/);
   assert.match(neuralNetworkScript, /scheduleNextFrame\(active \? frameDelay : Math\.max\(0, nextActivityAt - time\)\)/);
   assert.match(neuralNetworkScript, /if \(positionsChanged\)/);
   assert.match(neuralNetworkScript, /if \(activityScheduled\) scheduleActivity\(performance\.now\(\)\)/);
