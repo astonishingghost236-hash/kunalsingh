@@ -13,11 +13,11 @@ The portfolio project is served from `src/projects.js`. The contact form submits
 
 The background uses a subtle blue network and static CSS stars; it does not require WebGL.
 
-All six certificate cards open a four-digit PIN prompt. Set a private `CERTIFICATE_PIN` environment variable on the server before enabling access. Certificate PDFs are stored outside `public/` and are only returned after the server validates the PIN. The PIN is never embedded in frontend code. A four-digit PIN offers limited protection and should not be treated as strong authentication for highly sensitive documents.
+The resume and all six certificate cards open a four-digit PIN prompt. Set a private `CERTIFICATE_PIN` environment variable on the server before enabling access. Protected PDFs are stored outside `public/` and are only returned after the server validates the PIN. The PIN is never embedded in frontend code. A four-digit PIN offers limited protection and should not be treated as strong authentication for highly sensitive documents.
 
 For local development, set `CERTIFICATE_PIN=1234` in your ignored `.env` file before running `npm start`, replacing the example with your own four-digit PIN. Put the PDF files in `private/certificates/`; PDFs in that folder are ignored by Git and must never be committed. `npm start` loads the local `.env`; an environment variable already set by the shell takes precedence. Configure the PIN as a deployment secret in production; never add it to frontend code or commit it.
 
-The public-repository release intentionally excludes the certificate PDFs. As a result, certificate viewing on a deployment returns an explicit unavailable message until private document storage is configured for that server. Do not add personal certificate PDFs to a public GitHub repository.
+The public-repository release intentionally excludes the resume and certificate PDFs. As a result, protected document viewing on a deployment returns an explicit unavailable message until private document storage is configured for that server. Do not add personal PDFs to a public GitHub repository.
 
 Run `npm test` to check homepage content and in-page links, static assets and missing-asset responses, the hero portrait, projects API, and the Web3Forms contact form markup.
 
@@ -30,7 +30,7 @@ Run `npm test` to check homepage content and in-page links, static assets and mi
 
 Vercel runs Express as a serverless function. The Express app is exported for Vercel Functions; it does not open a standalone server in the function. Projects are plain JavaScript data, so no database add-on or database environment variables are needed.
 
-Set the Vercel project root to the repository root and the install command to `npm ci`. No frontend build step is required. Certificate PDFs are not included in the public deployment; connect a private document store before enabling certificate viewing there. Do not set the output directory to the repository root; the Express entry point is `server.js`.
+Set the Vercel project root to the repository root and the install command to `npm ci`. No frontend build step is required. Protected PDFs are not included in the public deployment; connect a private document store before enabling protected document viewing there. Do not set the output directory to the repository root; the Express entry point is `server.js`.
 
 ## Portfolio profile
 

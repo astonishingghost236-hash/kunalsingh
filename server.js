@@ -6,7 +6,8 @@ const projects = require("./src/projects");
 
 const app = express();
 const publicDirectory = path.join(__dirname, "public");
-const certificateFiles = {
+const protectedDocumentFiles = {
+  resume: path.join(__dirname, "private", "certificates", "kunal-singh-resume.pdf"),
   "class-x": path.join(__dirname, "private", "certificates", "class-x-result-12221369.pdf"),
   "class-xii": path.join(__dirname, "private", "certificates", "class-xii-result-2246968.pdf"),
   "scout-guide": path.join(__dirname, "private", "certificates", "scout-guide.pdf"),
@@ -27,17 +28,17 @@ app.get("/api/projects", (_request, response) => {
 });
 
 app.post("/api/certificates/:certificateId", express.json({ limit: "1kb" }), async (request, response) => {
-  const certificatePath = Object.hasOwn(certificateFiles, request.params.certificateId)
-    ? certificateFiles[request.params.certificateId]
+  const documentPath = Object.hasOwn(protectedDocumentFiles, request.params.certificateId)
+    ? protectedDocumentFiles[request.params.certificateId]
     : undefined;
-  if (!certificatePath) {
-    response.status(404).json({ error: "Certificate not found." });
+  if (!documentPath) {
+    response.status(404).json({ error: "Protected document not found." });
     return;
   }
 
   const configuredPin = process.env.CERTIFICATE_PIN;
   if (!/^\d{4}$/.test(configuredPin ?? "")) {
-    response.status(503).json({ error: "Certificate access is not configured on this server." });
+    response.status(503).json({ error: "Protected document access is not configured on this server." });
     return;
   }
 
@@ -52,13 +53,13 @@ app.post("/api/certificates/:certificateId", express.json({ limit: "1kb" }), asy
     return;
   }
 
-  let certificate;
+  let document;
   try {
-    await access(certificatePath);
-    certificate = await readFile(certificatePath);
+    await access(documentPath);
+    document = await readFile(documentPath);
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
-    response.status(503).json({ error: "Certificate document storage is not configured on this server." });
+    response.status(503).json({ error: "Protected document storage is not configured on this server." });
     return;
   }
 
@@ -67,7 +68,7 @@ app.post("/api/certificates/:certificateId", express.json({ limit: "1kb" }), asy
     .type("application/pdf")
     .set("Cache-Control", "no-store")
     .set("Content-Disposition", "inline")
-    .send(certificate);
+    .send(document);
 });
 
 app.use("/api", (_request, response) => {

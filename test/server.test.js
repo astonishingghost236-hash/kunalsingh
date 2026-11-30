@@ -68,7 +68,7 @@ test("serves the portfolio, lists projects and enables the Web3Forms contact for
   assert.match(homeHtml, /I started in <span class="highlight">2024<\/span> and expect to graduate in <span class="highlight">2028<\/span>/);
   assert.match(homeHtml, /learning <span class="highlight">Python<\/span>, <span class="highlight">JavaScript<\/span>, <span class="highlight">React<\/span> and <span class="highlight">Node\.js<\/span> through coding and building web projects/);
   assert.doesNotMatch(homeHtml, /This portfolio is one of them/);
-  assert.doesNotMatch(homeHtml, /A LITTLE CONTEXT|My academic journey in computer science|resume opens without a PIN|four-digit PIN|A focused mix of languages and modern tools|Have something in mind\?|THE NEXT CHAPTER|The best projects start with a conversation|dreaming up/);
+  assert.doesNotMatch(homeHtml, /A LITTLE CONTEXT|My academic journey in computer science|four-digit PIN|A focused mix of languages and modern tools|Have something in mind\?|THE NEXT CHAPTER|The best projects start with a conversation|dreaming up/);
   const navigation = homeHtml.match(/<nav class="site-nav"[\s\S]*?<\/nav>/)?.[0];
   assert.ok(navigation, "Section navigation drawer should be present");
   assert.equal((navigation.match(/class="site-nav__link/g) ?? []).length, 7);
@@ -150,9 +150,7 @@ test("serves the portfolio, lists projects and enables the Web3Forms contact for
     "MKCL Certificate",
     "Astrovega Robotics Certificate",
   ]);
-  assert.doesNotMatch(certificateSection, /The resume opens without a PIN\. Certificates require a four-digit PIN\./);
-  assert.match(certificateSection, /href="\/assets\/kunal-singh-resume\.pdf" target="_blank" rel="noopener"/);
-  assert.doesNotMatch(certificateSection.match(/<a class="certificate-card"[\s\S]*?<\/a>/)?.[0] ?? "", /data-certificate-id/);
+  assert.match(certificateSection, /<button class="certificate-card" type="button" data-certificate-id="resume" data-document-title="Resume" aria-label="Unlock Kunal Singh Resume">/);
   assert.match(certificateSection, /data-certificate-id="class-x"/);
   assert.match(certificateSection, /data-certificate-id="class-xii"/);
   assert.match(certificateSection, /data-certificate-id="mkcl"/);
@@ -178,7 +176,7 @@ test("serves the portfolio, lists projects and enables the Web3Forms contact for
     assert.match(certificateSection, new RegExp(`data-certificate-id="${certificateId}"`));
   }
   assert.doesNotMatch(certificateSection, /data-reveal/);
-  assert.equal((certificateSection.match(/\bhref=/g) ?? []).length, 1);
+  assert.equal((certificateSection.match(/\bhref=/g) ?? []).length, 0);
   assert.doesNotMatch(certificateSection, /READY TO UPDATE|Certificate details|title, issuer|TITLE · ISSUER/);
   assert.ok(homeHtml.indexOf(certificateSection) < homeHtml.indexOf('id="skills"'), "Certificates should precede skills");
   assert.doesNotMatch(homeHtml, /Y\/N/);
@@ -214,12 +212,8 @@ test("serves the portfolio, lists projects and enables the Web3Forms contact for
   const oldPortrait = await fetch(`${baseUrl}/assets/gautam-hero.webp`);
   assert.equal(oldPortrait.status, 404);
 
-  const resume = await fetch(`${baseUrl}/assets/kunal-singh-resume.pdf`);
-  assert.equal(resume.status, 200);
-  assert.match(resume.headers.get("content-type"), /application\/pdf/);
-  const resumeBytes = Buffer.from(await resume.arrayBuffer());
-  assert.equal(resumeBytes.toString("ascii", 0, 5), "%PDF-");
-  assert.doesNotMatch(resumeBytes.toString("latin1"), /\/Encrypt\b/);
+  const publicResume = await fetch(`${baseUrl}/assets/kunal-singh-resume.pdf`);
+  assert.equal(publicResume.status, 404, "The resume must not be publicly accessible.");
 
   for (const resultPath of [
     "/results/class-xii-result-2246968.pdf",
@@ -229,7 +223,7 @@ test("serves the portfolio, lists projects and enables the Web3Forms contact for
     assert.equal(result.status, 404, `${resultPath} must not be publicly accessible`);
   }
 
-  const invalidCertificatePin = await fetch(`${baseUrl}/api/certificates/class-x`, {
+  const invalidCertificatePin = await fetch(`${baseUrl}/api/certificates/resume`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ pin: "0000" }),
@@ -251,7 +245,7 @@ test("serves the portfolio, lists projects and enables the Web3Forms contact for
   });
   assert.equal(missingCertificate.status, 404);
 
-  for (const certificateId of ["class-x", "class-xii", "scout-guide", "ai-agentic", "mkcl", "astrovega"]) {
+  for (const certificateId of ["resume", "class-x", "class-xii", "scout-guide", "ai-agentic", "mkcl", "astrovega"]) {
     const accessResponse = await fetch(`${baseUrl}/api/certificates/${certificateId}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
