@@ -33,8 +33,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
 .site-shell { position: relative; isolation: isolate; overflow: clip; }
-.cosmic-scene { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; background: #ffffff; }
-.cosmic-scene__wash { position: absolute; inset: 0; background: #ffffff; }
+.cosmic-scene { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; background: #ffffff url("/assets/windowscreen.png") center / cover no-repeat; }
+.cosmic-scene__wash { position: absolute; inset: 0; background: transparent; }
 .cosmic-scene__network { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: hidden; opacity: 0; pointer-events: none; }
 .neural-node { filter: drop-shadow(0 0 7px rgba(104,180,255,.8)); }
 .low-power .neural-node,
@@ -479,13 +479,26 @@ body { background: var(--obsidian); }
   border-color: color-mix(in srgb, var(--neon-color) 45%, transparent);
 }
 
-/* Keep the whole portfolio on a clean white background. */
+/* Keep the background fixed while the page content scrolls. */
 html,
-body,
-.site-shell,
-.cosmic-scene,
-.cosmic-scene__wash {
+body {
   background: #ffffff;
+}
+
+.site-shell {
+  background: transparent;
+}
+
+.cosmic-scene {
+  position: fixed;
+  background-image: url("/assets/windowscreen.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.cosmic-scene__wash {
+  background: transparent;
 }
 
 .cosmic-scene__stars {
@@ -579,4 +592,10 @@ body,
 .contact-form input::placeholder,
 .contact-form textarea::placeholder {
   color: #858585;
+}
+
+@media (max-width: 767px) {
+  .cosmic-scene {
+    background-image: url("/assets/androidphone.png");
+  }
 }
