@@ -483,13 +483,14 @@ body { background: var(--obsidian); }
 
 :root {
   color-scheme: light;
-  background-color: #b7bdc5;
+  background-color: #9da1a6;
   background-image:
-    radial-gradient(ellipse at 16% 8%, rgba(255,255,255,.9), transparent 40%),
-    radial-gradient(ellipse at 88% 84%, rgba(55,55,55,.34), transparent 38%),
-    repeating-linear-gradient(30deg, transparent 0 96px, rgba(255,255,255,.2) 97px 98px, transparent 99px 192px),
-    repeating-linear-gradient(150deg, transparent 0 96px, rgba(55,55,55,.12) 97px 98px, transparent 99px 192px),
-    linear-gradient(135deg, #e8ebef, #9aa1ab);
+    radial-gradient(ellipse 39% 32% at 16% 27%, rgba(255,255,255,.92) 0%, rgba(220,222,224,.88) 34%, rgba(137,141,146,.84) 67%, rgba(52,55,59,.52) 72%, transparent 80%),
+    radial-gradient(ellipse 35% 30% at 83% 64%, rgba(247,248,249,.9) 0%, rgba(198,201,204,.88) 35%, rgba(118,123,128,.84) 68%, rgba(45,48,52,.5) 73%, transparent 81%),
+    radial-gradient(ellipse 42% 22% at 48% 105%, rgba(237,239,241,.86) 0%, rgba(167,171,176,.8) 52%, rgba(48,51,55,.42) 73%, transparent 84%),
+    radial-gradient(ellipse at 50% -12%, rgba(255,255,255,.82), transparent 58%),
+    repeating-linear-gradient(112deg, transparent 0 3px, rgba(255,255,255,.07) 4px, transparent 5px 9px),
+    linear-gradient(145deg, #d4d6d9 0%, #a5a9ae 42%, #858a90 72%, #bfc2c6 100%);
   background-attachment: fixed;
 }
 body {

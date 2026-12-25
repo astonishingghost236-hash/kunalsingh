@@ -120,6 +120,8 @@ test("serves the portfolio, lists projects and enables the Web3Forms contact for
   assert.match(styles, /--accent:\s*#800020/);
   assert.match(styles, /\.button--primary\s*\{[^}]*background:\s*var\(--accent\)/);
   assert.match(styles, /background-attachment:\s*fixed/);
+  assert.match(styles, /radial-gradient\(ellipse 39% 32% at 16% 27%/);
+  assert.match(styles, /radial-gradient\(ellipse 35% 30% at 83% 64%/);
   assert.doesNotMatch(styles, /portfolio-background\.png/);
   assert.match(
     styles,
