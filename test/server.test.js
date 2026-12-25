@@ -119,6 +119,9 @@ test("serves the portfolio, lists projects and enables the Web3Forms contact for
   assert.doesNotMatch(styles, /hero__orbit|hero__stand|hero__halo|orbit-travel/);
   assert.match(styles, /--accent:\s*#800020/);
   assert.match(styles, /\.button--primary\s*\{[^}]*background:\s*var\(--accent\)/);
+  assert.match(styles, /scroll-behavior:\s*smooth/);
+  assert.match(styles, /\[data-reveal\]\s*\{[^}]*transition:\s*opacity \.42s ease, transform \.42s cubic-bezier/);
+  assert.match(styles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?scroll-behavior:\s*auto !important/);
   assert.match(styles, /background-attachment:\s*fixed/);
   assert.match(styles, /--gray-sculpture:\s*radial-gradient\(circle 32vw at 82% 24%/);
   assert.match(styles, /\.cosmic-scene \{\s*background: var\(--gray-sculpture\);\s*background-attachment: fixed;/);
