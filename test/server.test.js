@@ -117,7 +117,14 @@ test("serves the portfolio, lists projects and enables the Web3Forms contact for
   assert.doesNotMatch(styles, /\.hero__visual(?:\:hover)?\s*\{[^}]*rotate(?:X|Y|Z)?\(/);
   assert.match(styles, /\.hero__character\s*\{[^}]*border-radius:\s*50%;[^}]*object-fit:\s*cover;[^}]*object-position:\s*center 32%;/);
   assert.doesNotMatch(styles, /hero__orbit|hero__stand|hero__halo|orbit-travel/);
-  assert.match(styles, /\.button--primary\s*\{[^}]*background:\s*#7aa9dc/);
+  assert.match(styles, /--accent:\s*#800020/);
+  assert.match(styles, /\.button--primary\s*\{[^}]*background:\s*var\(--accent\)/);
+  assert.match(styles, /background-attachment:\s*fixed/);
+  assert.doesNotMatch(styles, /portfolio-background\.png/);
+  assert.match(
+    styles,
+    /\.education-card, \.education-card__art, \.certificate-card,\s*\.certificate-card__paper, \.technology-card, \.technology-card:hover,\s*\.technology-card:focus-within, \.project-card__art,\s*\.contact-section \{ background: transparent; \}/,
+  );
   assert.match(contactSection, /<form\b[^>]*action="https:\/\/api\.web3forms\.com\/submit"/);
   assert.match(contactSection, /name="access_key" value="42b80d09-1d02-4158-acd9-ca392cd6a5e8"/);
   assert.doesNotMatch(contactSection, /type="file"|name="phone"|PHONE NUMBER/);
@@ -160,7 +167,7 @@ test("serves the portfolio, lists projects and enables the Web3Forms contact for
   assert.match(certificateSection, /data-certificate-id="astrovega"/);
   const certificateStyles = await (await fetch(`${baseUrl}/css/style.css`)).text();
   assert.match(certificateStyles, /#certificates \.certificate-card \{ --neon-color: #ffd84a;/);
-  assert.match(certificateStyles, /#certificates \.certificate-card:nth-child\(8n \+ 2\) \{ --neon-color: #61dafb; \}/);
+  assert.match(certificateStyles, /#certificates \.certificate-card:nth-child\(8n \+ 2\) \{ --neon-color: #800020; \}/);
   assert.match(certificateStyles, /#certificates \.certificate-card:nth-child\(8n \+ 7\) \{ --neon-color: #b89cff; \}/);
   assert.match(certificateStyles, /#certificates \.certificate-card:is\(:hover, :focus-visible, :active\) \{\s*border-color: color-mix\(in srgb, var\(--neon-color\) 82%, white\);/);
   assert.match(certificateStyles, /\.certificate-card:focus-visible > \.neon-frame,\s*\.certificate-card:active > \.neon-frame \{\s*opacity: 1;/);
