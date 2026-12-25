@@ -117,7 +117,16 @@ test("serves the portfolio, lists projects and enables the Web3Forms contact for
   assert.doesNotMatch(styles, /\.hero__visual(?:\:hover)?\s*\{[^}]*rotate(?:X|Y|Z)?\(/);
   assert.match(styles, /\.hero__character\s*\{[^}]*border-radius:\s*50%;[^}]*object-fit:\s*cover;[^}]*object-position:\s*center 32%;/);
   assert.doesNotMatch(styles, /hero__orbit|hero__stand|hero__halo|orbit-travel/);
-  assert.match(styles, /\.button--primary\s*\{[^}]*background:\s*#7aa9dc/);
+  assert.match(styles, /--accent:\s*#800020/);
+  assert.match(styles, /\.button--primary\s*\{[^}]*background:\s*var\(--accent\)/);
+  assert.match(styles, /background-attachment:\s*fixed/);
+  assert.match(styles, /radial-gradient\(ellipse at 16% 18%/);
+  assert.match(styles, /linear-gradient\(145deg, #b7b9bc 0%, #92969a 48%, #aeb0b3 100%\)/);
+  assert.doesNotMatch(styles, /(?:windowscreen|androidphone|portfolio-background)\.png/);
+  assert.match(
+    styles,
+    /\.education-card,\s*\.education-card__art,\s*\.certificate-card,\s*\.certificate-card__paper,\s*\.technology-card,\s*\.project-card__art,\s*\.contact-section \{\s*border-color: rgba\(45, 45, 45, \.18\);\s*background: rgba\(255, 255, 255, \.12\);[^}]*backdrop-filter: blur\(8px\);/,
+  );
   assert.match(contactSection, /<form\b[^>]*action="https:\/\/api\.web3forms\.com\/submit"/);
   assert.match(contactSection, /name="access_key" value="42b80d09-1d02-4158-acd9-ca392cd6a5e8"/);
   assert.doesNotMatch(contactSection, /type="file"|name="phone"|PHONE NUMBER/);
@@ -160,7 +169,7 @@ test("serves the portfolio, lists projects and enables the Web3Forms contact for
   assert.match(certificateSection, /data-certificate-id="astrovega"/);
   const certificateStyles = await (await fetch(`${baseUrl}/css/style.css`)).text();
   assert.match(certificateStyles, /#certificates \.certificate-card \{ --neon-color: #ffd84a;/);
-  assert.match(certificateStyles, /#certificates \.certificate-card:nth-child\(8n \+ 2\) \{ --neon-color: #61dafb; \}/);
+  assert.match(certificateStyles, /#certificates \.certificate-card:nth-child\(8n \+ 2\) \{ --neon-color: #800020; \}/);
   assert.match(certificateStyles, /#certificates \.certificate-card:nth-child\(8n \+ 7\) \{ --neon-color: #b89cff; \}/);
   assert.match(certificateStyles, /#certificates \.certificate-card:is\(:hover, :focus-visible, :active\) \{\s*border-color: color-mix\(in srgb, var\(--neon-color\) 82%, white\);/);
   assert.match(certificateStyles, /\.certificate-card:focus-visible > \.neon-frame,\s*\.certificate-card:active > \.neon-frame \{\s*opacity: 1;/);
