@@ -120,12 +120,12 @@ test("serves the portfolio, lists projects and enables the Web3Forms contact for
   assert.match(styles, /--accent:\s*#800020/);
   assert.match(styles, /\.button--primary\s*\{[^}]*background:\s*var\(--accent\)/);
   assert.match(styles, /background-attachment:\s*fixed/);
-  assert.match(styles, /radial-gradient\(ellipse 39% 32% at 16% 27%/);
-  assert.match(styles, /radial-gradient\(ellipse 35% 30% at 83% 64%/);
-  assert.doesNotMatch(styles, /portfolio-background\.png/);
+  assert.match(styles, /radial-gradient\(ellipse at 16% 18%/);
+  assert.match(styles, /linear-gradient\(145deg, #b7b9bc 0%, #92969a 48%, #aeb0b3 100%\)/);
+  assert.doesNotMatch(styles, /(?:windowscreen|androidphone|portfolio-background)\.png/);
   assert.match(
     styles,
-    /\.education-card, \.education-card__art, \.certificate-card,\s*\.certificate-card__paper, \.technology-card, \.technology-card:hover,\s*\.technology-card:focus-within, \.project-card__art,\s*\.contact-section \{ background: transparent; \}/,
+    /\.education-card,\s*\.education-card__art,\s*\.certificate-card,\s*\.certificate-card__paper,\s*\.technology-card,\s*\.project-card__art,\s*\.contact-section \{\s*border-color: rgba\(45, 45, 45, \.18\);\s*background: rgba\(255, 255, 255, \.12\);[^}]*backdrop-filter: blur\(8px\);/,
   );
   assert.match(contactSection, /<form\b[^>]*action="https:\/\/api\.web3forms\.com\/submit"/);
   assert.match(contactSection, /name="access_key" value="42b80d09-1d02-4158-acd9-ca392cd6a5e8"/);
