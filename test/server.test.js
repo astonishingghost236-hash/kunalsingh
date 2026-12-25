@@ -120,8 +120,8 @@ test("serves the portfolio, lists projects and enables the Web3Forms contact for
   assert.match(styles, /--accent:\s*#800020/);
   assert.match(styles, /\.button--primary\s*\{[^}]*background:\s*var\(--accent\)/);
   assert.match(styles, /background-attachment:\s*fixed/);
-  assert.match(styles, /radial-gradient\(ellipse at 16% 18%/);
-  assert.match(styles, /linear-gradient\(145deg, #b7b9bc 0%, #92969a 48%, #aeb0b3 100%\)/);
+  assert.match(styles, /--gray-sculpture:\s*radial-gradient\(circle 32vw at 82% 24%/);
+  assert.match(styles, /\.cosmic-scene \{\s*background: var\(--gray-sculpture\);\s*background-attachment: fixed;/);
   assert.doesNotMatch(styles, /(?:windowscreen|androidphone|portfolio-background)\.png/);
   assert.match(
     styles,
