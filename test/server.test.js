@@ -208,7 +208,11 @@ test("serves the portfolio, lists projects and enables the Web3Forms contact for
   assert.match(technologyCards[0], /<title id="javascript-logo-title">JavaScript logo<\/title>/);
   assert.match(technologyCards[0], />JS<\/text>/);
   assert.match(technologyCards[1], /<title id="react-logo-title">React logo<\/title>/);
+  assert.match(technologyCards[1], /stroke="#61DAFB"/);
+  assert.match(technologyCards[1], /fill="#61DAFB"/);
   assert.match(technologyCards[2], /<title id="python-logo-title">Python logo<\/title>/);
+  assert.match(technologyCards[2], /fill="#3776AB"/);
+  assert.match(technologyCards[2], /fill="#FFD43B"/);
   assert.match(technologyCards[3], /<title id="node-logo-title">Node\.js logo<\/title>/);
   for (const excludedCategory of ["Frontend", "Backend", "Programming</", "Full-stack development", "Creative problem solving", "Express", "REST APIs", "HTML &amp; CSS", "Git", "GitHub", "Three.js"]) {
     assert.ok(!skillsSection.includes(excludedCategory), `${excludedCategory} should not appear in the Skills section`);
