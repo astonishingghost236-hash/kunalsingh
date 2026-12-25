@@ -11,11 +11,10 @@
   --surface: #f4f6f9;
   --line: rgba(45,45,45,.14);
   --gray-sculpture:
-    radial-gradient(circle 32vw at 82% 24%, rgba(255,255,255,.76) 0%, rgba(222,225,227,.72) 28%, rgba(106,112,117,.52) 53%, rgba(247,248,249,.72) 58%, rgba(63,69,74,.46) 63%, rgba(158,163,167,.16) 69%, transparent 75%),
-    radial-gradient(circle 23vw at 13% 79%, rgba(246,247,248,.68) 0%, rgba(207,210,212,.58) 30%, rgba(91,97,102,.4) 55%, rgba(255,255,255,.56) 60%, rgba(66,72,77,.34) 65%, transparent 74%),
+    radial-gradient(circle 32vw at 82% 24%, rgba(255,255,255,.54) 0%, rgba(222,225,227,.58) 28%, rgba(106,112,117,.34) 53%, rgba(247,248,249,.48) 58%, rgba(63,69,74,.3) 63%, rgba(158,163,167,.1) 69%, transparent 75%),
+    radial-gradient(circle 23vw at 13% 79%, rgba(246,247,248,.48) 0%, rgba(207,210,212,.46) 30%, rgba(91,97,102,.28) 55%, rgba(255,255,255,.4) 60%, rgba(66,72,77,.22) 65%, transparent 74%),
     radial-gradient(ellipse 78% 27% at 48% 108%, rgba(50,55,60,.28) 0%, rgba(255,255,255,.24) 18%, rgba(82,88,93,.13) 48%, transparent 73%),
     radial-gradient(ellipse 68% 38% at 4% 0%, rgba(255,255,255,.42), transparent 72%),
-    repeating-linear-gradient(132deg, rgba(255,255,255,.018) 0 1px, transparent 1px 5px),
     linear-gradient(145deg, #c3c6c9 0%, #a3a7ab 40%, #858a8f 72%, #b3b6b9 100%);
   --display: "Segoe UI", Arial, sans-serif;
   --body: "Segoe UI", Arial, sans-serif;
